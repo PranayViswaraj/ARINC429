@@ -27,3 +27,6 @@ __pycache__/
 
 # Archives
 *.zip
+
+# Test output
+/build/

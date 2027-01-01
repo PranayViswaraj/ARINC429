@@ -1,5 +1,7 @@
 # ARINC 429 Health-Aware Communication Controller
 
+[![simulation](https://github.com/PranayViswaraj/ARINC429/actions/workflows/ci.yml/badge.svg)](https://github.com/PranayViswaraj/ARINC429/actions/workflows/ci.yml)
+
 Verilog implementation of an ARINC 429 avionics communication controller, plus a framework that checks the link's health. It verifies the transmitter, receiver and controller with regression testbenches, and injects faults into the TX→RX line. It also generates a labelled dataset and trains ML classifiers to predict the link's health state.
 
 ## Features
@@ -33,6 +35,13 @@ PROJECT_OVERVIEW.md                                     full design and workflow
 ```
 
 ## How to run
+The full regression needs only Icarus Verilog. GitHub Actions runs the same script on every push to `main` and every pull request.
+```bash
+./run_tests.sh                # everything
+./run_tests.sh controller     # one test: tx, rx, controller, fault-baseline, fault-directed, fault-random
+```
+
+Or run the steps by hand:
 ```bash
 # Regression tests
 iverilog -g2001 -o tx.vvp  arinc429_tx.v tb_arinc429_tx_review1_fix.v && vvp tx.vvp
